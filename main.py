@@ -92,12 +92,21 @@ CANDIDATES = [
 
 
 def is_valid(text):
-    """The bounty gate: 1-140 characters, one line, at most 20 words."""
+    """The bounty gate: 1-140 characters, one line, at most 20 words.
+
+    Also rejects a line with a doubled space or a leading/trailing
+    space: the text is what appears on the owner's phone, so every
+    character on screen must earn its place.
+    """
     if not isinstance(text, str):
         return False
     if not 1 <= len(text) <= MAX_CHARS:
         return False
     if not text.strip():
+        return False
+    if text != text.strip():
+        return False
+    if "  " in text:
         return False
     if "\n" in text or "\r" in text:
         return False
